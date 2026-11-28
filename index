@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <title>LinguaPro - Apprends le monde</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #081426;
+      color: white;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      border-bottom: 1px solid #20344e;
+    }
+    .logo { font-size: 25px; font-weight: bold; color: #35a5ff; }
+    .logo span { color: white; }
+    .hero {
+      text-align: center;
+      padding: 65px 20px 40px;
+    }
+    .hero h1 { font-size: clamp(32px, 6vw, 55px); margin-bottom: 18px; }
+    .hero h1 span { color: #35a5ff; }
+    .hero p { color: #aabbd0; font-size: 17px; line-height: 1.6; }
+    .section { max-width: 1000px; margin: auto; padding: 30px 20px; }
+    .section h2 { margin-bottom: 22px; font-size: 25px; }
+    .languages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+    .language {
+      background: #13243b;
+      border: 1px solid #29415e;
+      border-radius: 15px;
+      padding: 23px 10px;
+      text-align: center;
+      cursor: pointer;
+      color: white;
+      font-size: 16px;
+      transition: .2s;
+    }
+    .language:hover, .language.selected {
+      border-color: #35a5ff;
+      background: #193958;
+      transform: translateY(-3px);
+    }
+    .flag { font-size: 38px; display: block; margin-bottom: 12px; }
+    .start {
+      display: block;
+      margin: 30px auto;
+      padding: 16px 35px;
+      border: 0;
+      border-radius: 12px;
+      background: #168bff;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .start:hover { background: #0875df; }
+    #message { text-align: center; color: #60b7ff; min-height: 25px; }
+    footer {
+      text-align: center;
+      padding: 35px 15px;
+      color: #71869e;
+      border-top: 1px solid #20344e;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🌍 Lingua<span>Pro</span></div>
+    <div>Apprends. Progresse. Explore.</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Le monde à portée de <span>langue.</span></h1>
+      <p>Apprends une nouvelle langue à ton rythme.<br>
+      Progresse chaque jour et découvre le monde.</p>
+    </section>
+
+    <section class="section">
+      <h2>Choisis ta langue</h2>
+      <div class="languages">
+        <button class="language" data-lang="Anglais">
+          <span class="flag">🇬🇧</span>Anglais
+        </button>
+        <button class="language" data-lang="Espagnol">
+          <span class="flag">🇪🇸</span>Espagnol
+        </button>
+        <button class="language" data-lang="Allemand">
+          <span class="flag">🇩🇪</span>Allemand
+        </button>
+        <button class="language" data-lang="Italien">
+          <span class="flag">🇮🇹</span>Italien
+        </button>
+        <button class="language" data-lang="Portugais">
+          <span class="flag">🇵🇹</span>Portugais
+        </button>
+        <button class="language" data-lang="Japonais">
+          <span class="flag">🇯🇵</span>Japonais
+        </button>
+      </div>
+      <button class="start" onclick="startLearning()">Commencer à apprendre</button>
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 LinguaPro - Apprends. Progresse. Explore le monde.
+  </footer>
+
+  <script>
+    let selectedLanguage = "";
+
+    document.querySelectorAll(".language").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedLanguage = button.dataset.lang;
+        document.querySelectorAll(".language").forEach(b =>
+          b.classList.remove("selected")
+        );
+        button.classList.add("selected");
+        document.getElementById("message").textContent =
+          selectedLanguage + " sélectionné !";
+      });
+    });
+
+    function startLearning() {
+      if (!selectedLanguage) {
+        document.getElementById("message").textContent =
+          "Choisis d'abord une langue !";
+        return;
+      }
+      document.getElementById("message").textContent =
+        "Bienvenue dans ton apprentissage du " + selectedLanguage + " !";
+    }
+  </script>
+</body>
+</html>
